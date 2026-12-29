@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://intercom/world.gd" id="world"]
+[ext_resource type="PackedScene" path="res://addons/xr-system/xr_system.tscn" id="rig"]
+[ext_resource type="PackedScene" path="res://World/Headtorch.tscn" id="torch"]
+[ext_resource type="PackedScene" path="res://addons/xr-system/players/xr_player_avatars.tscn" id="players"]
+[ext_resource type="PackedScene" path="res://addons/xr-networking/xr_multiplayer_system.tscn" id="network"]
+[ext_resource type="PackedScene" path="res://intercom/FishFace.tscn" id="fish"]
+[ext_resource type="PackedScene" path="res://addons/xr-networking/communicator/Communicator.tscn" id="communicator"]
+[ext_resource type="PackedScene" path="res://intercom/Drawing.tscn" id="drawing"]
+[ext_resource type="PackedScene" path="res://intercom/SunPanel.tscn" id="sun"]
+[ext_resource type="Script" path="res://intercom/sketch_link.gd" id="link"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("world")
+
+[node name="XRSystem" parent="." instance=ExtResource("rig")]
+
+[node name="StartXR" parent="XRSystem/XROrigin3D" index="0"]
+target_refresh_rate = 72.0
+
+[node name="XRCamera3D" parent="XRSystem/XROrigin3D" index="3"]
+cull_mask = 393215
+
+[node name="Headtorch" parent="XRSystem/XROrigin3D/XRCamera3D" instance=ExtResource("torch")]
+
+[node name="LocomotionOption" parent="XRSystem/BaseXRPanel/Background/Margin/Rows" index="11"]
+selected = 1
+
+[node name="PlayerAvatars" parent="." instance=ExtResource("players")]
+
+[node name="XRMultiplayerSystem" parent="." instance=ExtResource("network")]
+
+[node name="WorldFrame" parent="." instance=ExtResource("fish")]
+
+[node name="Intercom" parent="." instance=ExtResource("communicator")]
+plan_scene = ExtResource("drawing")
+app_scene = ExtResource("sun")
+
+[node name="SketchLink" type="Node" parent="."]
+script = ExtResource("link")
+
+[editable path="XRSystem"]
+[editable path="XRSystem/BaseXRPanel"]

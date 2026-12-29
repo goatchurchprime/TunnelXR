@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://intercom/fish_face.gd" id="1"]
+[ext_resource type="PackedScene" path="res://addons/tunnelx/spatial/SpatialView.tscn" id="2"]
+
+[ext_resource type="PackedScene" path="res://World/cave_environment.tscn" id="3"]
+
+[ext_resource type="Shader" path="res://intercom/cave_floor.gdshader" id="floor_shader"]
+[ext_resource type="Script" path="res://intercom/cave_floor.gd" id="floor_script"]
+
+[ext_resource type="Shader" path="res://intercom/floor_glow.gdshader" id="blur"]
+
+[sub_resource type="ShaderMaterial" id="glow"]
+shader = ExtResource("blur")
+
+[sub_resource type="PlaneMesh" id="paving"]
+resource_local_to_scene = true
+
+[sub_resource type="ShaderMaterial" id="floor_mat"]
+resource_local_to_scene = true
+render_priority = -100
+shader = ExtResource("floor_shader")
+
+[node name="WorldFrame" type="Node3D"]
+script = ExtResource("1")
+
+[node name="CaveEnvironment" parent="." instance=ExtResource("3")]
+
+[node name="Sun" parent="CaveEnvironment" index="1"]
+light_energy = 0.2
+
+[node name="SpatialView" parent="." instance=ExtResource("2")]
+
+[node name="CaveFloor" type="MeshInstance3D" parent="."]
+visible = false
+cast_shadow = 0
+mesh = SubResource("paving")
+material_override = SubResource("floor_mat")
+script = ExtResource("floor_script")
+
+[node name="Footprint" type="SubViewport" parent="CaveFloor"]
+transparent_bg = true
+disable_input = true
+size = Vector2i(256, 256)
+disable_3d = true
+render_target_update_mode = 0
+
+[node name="Projection" type="SubViewport" parent="CaveFloor/Footprint"]
+transparent_bg = true
+disable_input = true
+size = Vector2i(256, 256)
+msaa_3d = 2
+render_target_update_mode = 0
+
+[node name="Camera" type="Camera3D" parent="CaveFloor/Footprint/Projection"]
+projection = 1
+rotation_degrees = Vector3(-90, 0, 0)
+cull_mask = 131072
+
+[node name="Glow" type="TextureRect" parent="CaveFloor/Footprint"]
+texture_filter = 2
+material = SubResource("glow")
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[editable path="CaveEnvironment"]

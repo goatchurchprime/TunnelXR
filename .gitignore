@@ -1,0 +1,15 @@
+.godot/
+.addons/
+addons/*
+!addons/survex/
+addons/survex/*
+!addons/survex/cave_sky.tres
+/avatars/
+/exports/
+/result
+.env
+*.pck
+*.glb
+*.so
+*.dll
+*.zip

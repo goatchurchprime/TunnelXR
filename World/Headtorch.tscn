@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[node name="Headtorch" type="SpotLight3D"]
+position = Vector3(0, 0.24, 0)
+rotation_degrees = Vector3(-20, 0, 0)
+light_energy = 2.0
+light_indirect_energy = 7.26
+light_specular = 0.43
+spot_range = 191.9
+; Match TunnelVR's nonphysical falloff around 15 m under Godot 4's inverse power law.
+spot_attenuation = 0.06
+; Half-angle for a 0.52 m radius at 1 m.
+spot_angle = 27.474432
+spot_angle_attenuation = 1.27456

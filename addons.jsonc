@@ -1,0 +1,75 @@
+{
+  "$schema": "https://chickensoft.games/schemas/addons.schema.json",
+  "path": "addons",
+  "cache": ".addons",
+  "addons": {
+    "godot-xr-tools": {
+      "url": "https://github.com/goatchurchprime/godot-xr-tools.git",
+      "source": "remote",
+      "checkout": "2e2f0aa552a7699f03acee1dedb71791c6b6a382",
+      "subfolder": "addons/godot-xr-tools"
+    },
+    "xr-simulator": {
+      "url": "https://github.com/goatchurchprime/godot-vr-simulator.git",
+      "source": "remote",
+      "checkout": "660718deaefb5baef155b1c4ac1ddef3375c3061",
+      "subfolder": "addons/xr-simulator"
+    },
+    "steam_spatial": {
+      "url": "https://github.com/goatchurchprime/SteamAudioEffects3D/releases/download/v0.1.4/steam-audio-effects-3d-v0.1.4.zip",
+      "source": "zip",
+      "subfolder": "addons/steam_spatial"
+    },
+    "mqtt": {
+      "url": "https://github.com/goatchurchprime/godot-mqtt/releases/download/V1.5/godot-mqtt.zip",
+      "source": "zip",
+      "subfolder": "addons/mqtt"
+    },
+    "twovoip": {
+      "url": "https://github.com/goatchurchprime/two-voip-godot-4/releases/download/v7.0.2/TwoVoIP.zip",
+      "source": "zip",
+      "subfolder": "project/addons/twovoip"
+    },
+    "webrtc": {
+      "url": "https://github.com/godotengine/webrtc-native/releases/download/1.2.2-stable/godot-extension-webrtc_native.zip",
+      "source": "zip",
+      "subfolder": "addons/webrtc_native"
+    },
+    "player-networking": {
+      "url": "https://github.com/goatchurchprime/godot_multiplayer_networking_workbench.git",
+      "source": "remote",
+      "checkout": "36b0251a2c9498323998014efdf7ef20dd5efd7f",
+      "subfolder": "addons/player-networking"
+    },
+    "xr-system": {
+      "url": "https://github.com/goatchurchprime/generic-xr-world.git",
+      "source": "remote",
+      "checkout": "a299e0891d0defe9781f0ba2d0517bbf9a4646fb",
+      "subfolder": "addons/xr-system"
+    },
+    "xr-networking": {
+      "url": "https://github.com/goatchurchprime/generic-xr-world.git",
+      "source": "remote",
+      "checkout": "a299e0891d0defe9781f0ba2d0517bbf9a4646fb",
+      "subfolder": "addons/xr-networking"
+    },
+    "renik": {
+      "url": "https://github.com/goatchurchprime/renik-workbench.git",
+      "source": "remote",
+      "checkout": "20f78bc03f6429115cbbe103c950d85538f50c42",
+      "subfolder": "addons/renik"
+    },
+    "tunnelx": {
+      "url": "https://github.com/goatchurchprime/tunnelx-godot.git",
+      "source": "remote",
+      "checkout": "cc8d5bef5d6a2702d6e9fde33e41d7774e8b3502",
+      "subfolder": "addons/tunnelx"
+    },
+    "tunnelx-filesystem": {
+      "url": "https://github.com/goatchurchprime/tunnelx-godot.git",
+      "source": "remote",
+      "checkout": "cc8d5bef5d6a2702d6e9fde33e41d7774e8b3502",
+      "subfolder": "addons/tunnelx-filesystem"
+    }
+  }
+}

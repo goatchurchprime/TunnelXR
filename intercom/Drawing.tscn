@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://addons/tunnelx/editor/Editor.tscn" id="editor"]
+[ext_resource type="Script" path="res://intercom/editor_overlay.gd" id="overlay"]
+[ext_resource type="PackedScene" path="res://addons/tunnelx/spatial/SpatialWindow.tscn" id="spatial"]
+
+[sub_resource type="StyleBoxFlat" id="paper"]
+bg_color = Color(0.93, 0.94, 0.95, 1)
+
+[node name="Drawing" type="Control"]
+clip_contents = true
+script = ExtResource("overlay")
+
+[node name="Page" type="VBoxContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Toolbar" type="HBoxContainer" parent="Page"]
+
+[node name="Overlay" type="CheckButton" parent="Page/Toolbar"]
+unique_name_in_owner = true
+text = "Avatars"
+
+[node name="Find" type="Button" parent="Page/Toolbar"]
+unique_name_in_owner = true
+text = "Find"
+
+[node name="Refresh" type="Button" parent="Page/Toolbar"]
+unique_name_in_owner = true
+visible = false
+text = "Refresh 3D"
+
+[node name="Hint" type="Label" parent="Page/Toolbar"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+clip_text = true
+
+[node name="Paper" type="PanelContainer" parent="Page"]
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("paper")
+
+[node name="Editor" parent="Page/Paper" instance=ExtResource("editor")]
+unique_name_in_owner = true
+size_flags_vertical = 3
+
+[node name="Preparing" type="CenterContainer" parent="Page/Paper"]
+unique_name_in_owner = true
+visible = false
+
+[node name="Rows" type="VBoxContainer" parent="Page/Paper/Preparing"]
+custom_minimum_size = Vector2(320, 0)
+theme_override_constants/separation = 14
+
+[node name="Status" type="Label" parent="Page/Paper/Preparing/Rows"]
+theme_override_colors/font_color = Color(0.1, 0.2, 0.27, 1)
+theme_override_font_sizes/font_size = 22
+text = "Preparing drawing…"
+horizontal_alignment = 1
+
+[node name="Progress" type="ProgressBar" parent="Page/Paper/Preparing/Rows"]
+custom_minimum_size = Vector2(0, 16)
+indeterminate = true
+show_percentage = false
+
+[node name="Overhead" type="SubViewportContainer" parent="."]
+visible = false
+mouse_filter = 2
+stretch = true
+
+[node name="View" type="SubViewport" parent="Overhead"]
+transparent_bg = true
+disable_input = true
+
+[node name="Camera" type="Camera3D" parent="Overhead/View"]
+projection = 1
+cull_mask = 720896
+
+[node name="SpatialWindow" parent="." instance=ExtResource("spatial")]

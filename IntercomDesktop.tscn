@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://IntercomVR.tscn" id="base"]
+
+[node name="Main" instance=ExtResource("base")]
+
+[node name="Intercom" parent="." index="4"]
+desktop_mode = true

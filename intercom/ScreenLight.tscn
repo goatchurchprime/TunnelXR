@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[node name="ScreenLight" type="SpotLight3D"]
+layers = 65537
+light_cull_mask = 589824
+light_color = Color(1, 0.955, 0.89, 1)
+light_energy = 1.35
+light_specular = 0.25
+spot_range = 3.5
+spot_attenuation = 0.5
+spot_angle = 48.0
+spot_angle_attenuation = 1.5
