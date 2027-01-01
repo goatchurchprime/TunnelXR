@@ -62,13 +62,13 @@
     "tunnelx": {
       "url": "https://github.com/goatchurchprime/tunnelx-godot.git",
       "source": "remote",
-      "checkout": "712d83b60fd407952cae99d5a5d85161ea02d710",
+      "checkout": "40ed27bf4853828513267a0cdbfdf843ecca9f90",
       "subfolder": "addons/tunnelx"
     },
     "tunnelx-filesystem": {
       "url": "https://github.com/goatchurchprime/tunnelx-godot.git",
       "source": "remote",
-      "checkout": "712d83b60fd407952cae99d5a5d85161ea02d710",
+      "checkout": "40ed27bf4853828513267a0cdbfdf843ecca9f90",
       "subfolder": "addons/tunnelx-filesystem"
     }
   }

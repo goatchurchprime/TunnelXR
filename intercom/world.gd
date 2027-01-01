@@ -8,6 +8,8 @@ const _FILL := preload("res://intercom/ScreenLight.tscn")
 @onready var _pc: Node = _gateway.PlayerConnections
 
 func _ready() -> void:
+	if $Intercom.desktop_mode:
+		preload("res://addons/tunnelx/editor/close_guard.gd").install($SketchLink._editor)
 	_gateway.NetworkOptions_portnumber.text = str(_PORT)
 	var quick: LineEdit = $XRMultiplayerSystem/GoodUI/Control/VBoxTop/HBox/RoomName
 	var room: LineEdit = _gateway.MQTTsignalling.Roomnametext
