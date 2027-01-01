@@ -42,11 +42,14 @@ func _process(_delta: float) -> void:
 			if group.node.mesh:
 				groups.append(group.node.global_transform * group.node.mesh.get_aabb())
 	var threshold := _camera.size / float(_mask.size.x)
-	# Hidden details still count. Mesh bounds include the missing-height
-	# diagnostic plane, which can sit far below the passages under a master.
+	# Master controls centreline masking. A master can also contain passages.
+	# Count hidden detail too, but exclude centreline-only layers and the
+	# diagnostic plane used for geometry without a known height.
 	var low := INF
 	for layer in _view._layers:
-		if layer._source == _view._master or not is_instance_valid(layer._source):
+		if not is_instance_valid(layer._source):
+			continue
+		if layer._paths._by_id.is_empty() and layer._surfaces._by_id.is_empty():
 			continue
 		var heights: Dictionary = layer._source._state.doc.heights
 		if not heights.is_empty():

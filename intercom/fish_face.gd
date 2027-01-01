@@ -19,6 +19,8 @@ var _last_payload := -1
 var _quiet_since := 0
 
 func _ready() -> void:
+	# Opt into the same pitch geometry as TunnelX's spatial observer.
+	$SpatialView._pitch_preview = true
 	if _xr and not (_xr.has_method(&"begin_stall_section") and _xr.has_method(&"end_stall_section")):
 		_xr = null
 	# Keep a neutral fill on faces turned away from the sun and on the
@@ -169,7 +171,7 @@ func _light_layer(layer: Node3D) -> void:
 	var original: ShaderMaterial = areas.material_override
 	var lit := ShaderMaterial.new()
 	lit.shader = preload("res://intercom/sunlit_areas.gdshader")
-	for key in ["ramp", "low", "span"]:
+	for key in ["ramp", "low", "span", "pitch_phase"]:
 		lit.set_shader_parameter(key, original.get_shader_parameter(key))
 	lit.set_shader_parameter("by_depth", not _by_subset)
 	areas.material_override = lit

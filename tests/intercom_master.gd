@@ -67,7 +67,21 @@ func _run():
 		for i in 3: await process_frame
 		assert(base._drawn == count and view._builds == builds)
 		var layer = view._layers.filter(func(l): return l._source == fish)[0]
+		# The lit material must retain the survey's stripe alignment on both builds.
+		assert(layer._pitch != null and not layer._pitch._drops.is_empty())
+		var phase = layer.get_node("Areas").material_override.get_shader_parameter("pitch_phase")
+		assert(is_equal_approx(phase, fposmod(layer._doc.offset[2], 2.0)))
+		print("PASS Fish Face pitches ", layer._pitch._drops.size(), " stripe phase ", phase)
 		var station = layer.to_global(layer._stations[world._STATION])
 		print("PASS manual=", refresh, " station=",station," error=", station.distance_to(world._spawn))
 		assert(station.distance_to(world._spawn)<0.01 and main.get_node("XRSystem/XROrigin3D").global_position.distance_to(origin)<0.01)
+	# Fish Face is deeper than Upper B. Making it master must neither drop
+	# its passages from the height calculation nor include the 1623 survey.
+	var previous_build = view._builds
+	panel._choose_master(fish)
+	while view._builds == previous_build or view._building: await process_frame
+	await process_frame
+	assert(view._master == fish)
+	assert(abs(floor_node.global_position.y - y) < 0.01)
+	print("PASS floor unchanged with a detailed master and separate centreline")
 	quit()
